@@ -75,10 +75,10 @@ The charts below illustrate structural support/resistance bands generated automa
 **Sample 1 — Multi-Session Consolidation & Swing Rejections**
 ![E0 Algorithmic Structural Zones — Sample 1](../assets/zone_engine_sample1.png)
 
-**Sample 2 — Gap Boundary & Intraday Reaction**
+**Sample 2 — Directional Pullback & Zone Re-Test**
 ![E0 Algorithmic Structural Zones — Sample 2](../assets/zone_engine_sample2.png)
 
-**Sample 3 — Directional Pullback & Zone Re-Test**
+**Sample 3 — Gap Boundary & Intraday Reaction**
 ![E0 Algorithmic Structural Zones — Sample 3](../assets/zone_engine_sample3.png)
 
 ---
