@@ -44,6 +44,7 @@ Every internal Python import extracted directly from the production codebase:
 Main.py -> Brain.py
 Main.py -> Dhan_Authentication.py
 Main.py -> FYERS_Authentication.py
+Main.py -> Dhan_API
 Main.py -> Helper_Functions.py
 Main.py -> Logger.py
 Main.py -> Position_Manager.py
@@ -138,6 +139,7 @@ mindmap
       Helper_Functions.py
       Dhan_Authentication.py
       FYERS_Authentication.py
+      Dhan_API.py
       Position_Manager.py
         Dhan_API.py
         FYERS_Live_Data.py
@@ -286,6 +288,7 @@ flowchart LR
 
     subgraph Callers["Consuming Modules"]
         direction TB
+        Main["Main.py"]
         Position_Manager["Position_Manager.py"]
         Brain["Brain.py"]
         Setup_Manager["Setup_Manager.py"]
@@ -300,7 +303,7 @@ flowchart LR
         FYERS_Live_Data["FYERS_Live_Data.py<br/>(6 dependents)"]
         Websocket["Websocket.py<br/>(3 dependents)"]
         Option_Contract["Option_Contract.py<br/>(3 dependents)"]
-        Dhan_API["Dhan_API.py<br/>(3 dependents — Execution Only)"]
+        Dhan_API["Dhan_API.py<br/>(4 dependents — Startup & Execution)"]
     end
 
     %% FYERS_Live_Data (Cyan: 0-5)
@@ -321,7 +324,8 @@ flowchart LR
     Execution --> Option_Contract
     Trade_Manager --> Option_Contract
 
-    %% Dhan_API (Green: 12-14)
+    %% Dhan_API (Green: 12-15)
+    Main --> Dhan_API
     Position_Manager --> Dhan_API
     Execution --> Dhan_API
     Trade_Manager --> Dhan_API
@@ -329,7 +333,7 @@ flowchart LR
     linkStyle 0,1,2,3,4,5 stroke:#38bdf8,stroke-width:1.8px;
     linkStyle 6,7,8 stroke:#a78bfa,stroke-width:1.8px;
     linkStyle 9,10,11 stroke:#fbbf24,stroke-width:1.8px;
-    linkStyle 12,13,14 stroke:#34d399,stroke-width:2px;
+    linkStyle 12,13,14,15 stroke:#34d399,stroke-width:2px;
 
     class FYERS_Live_Data fyers
     class Websocket ws
