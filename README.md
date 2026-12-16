@@ -15,7 +15,7 @@ Built on a philosophy of **selective participation rather than continuous market
 | **[System Architecture](docs/ARCHITECTURE.md)** | 6-layer breakdown of all 27 production modules, dependencies, and data flow |
 | **[4-Phase State Machine](docs/PIPELINE_STATE_MACHINE.md)** | Chronological multi-timeframe pipeline (`1D` / `15m` / `5m`) and live-to-backtest parity |
 | **[Risk & Execution Engineering](docs/RISK_AND_EXECUTION.md)** | Dual-API routing, `pid.py` safety lock, Delta-scaled SL/TP, and order lifecycle controls |
-| **[Backtest & Validation Report](docs/BACKTEST_REPORT.md)** | Simulation methodology, bias controls, equity curve, KPIs, and MFE/MAE analysis |
+| **[Backtest & Validation Report](docs/BACKTEST_REPORT.md)** | Simulation methodology, bias controls, equity curve, performance metrics, and trade ledger |
 ---
 
 ## 1. Design Philosophy & Strategy Scope (V1.0)
