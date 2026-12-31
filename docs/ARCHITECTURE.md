@@ -1,8 +1,6 @@
-# E0 Price Engine — System Architecture
+# E0 Price Engine — System Architecture (V1.1)
 
-This document explains how **E0 Price Engine (V1.0)** is designed, the technology stack powering its analytical and execution layers, and how it maintains strict parity across production, paper trading, and historical backtesting.
-
-> **Module Wiring & Dependency Maps:** To inspect every file-to-file import (`Main.py -> Brain.py`), the hierarchical mind map, and the module flowcharts across all 27 production files, open the **[Module Pipeline & Dependency Map →](PIPELINE_STATE_MACHINE.md)**.
+> **Module Wiring & Dependency Maps (V1.1):** To inspect every file-to-file import (`Main.py -> Brain.py`), the hierarchical mind map, and the module flowcharts across all 27 production files, open the **[Module Pipeline & Dependency Map →](PIPELINE_STATE_MACHINE.md)**.
 
 ---
 
@@ -57,7 +55,7 @@ E0 is engineered around four structural rules that separate analytical research 
 
 ## 3. Technology Stack & Engineering Choices
 
-| Technology | Role in E0 V1.0 | Why It Was Chosen |
+| Technology | Role in E0 | Why It Was Chosen |
 | :--- | :--- | :--- |
 | **Python 3.15** | Core runtime & modular orchestration | Rapid modular development, clean broker API integration, and strong numerical ecosystem. |
 | **Numba (`@njit`)** | JIT-compiled analytical scanners & backtester | Multi-timeframe anchor updates and trendline checks are strictly path-dependent; `@njit` compiles explicit chronological loops to near-C speed without sacrificing determinism. |
@@ -65,6 +63,12 @@ E0 is engineered around four structural rules that separate analytical research 
 | **Pandas** | Time-series ingestion & audit persistence | Clean OHLC alignment across `1D`, `15m`, and `5m` timeframes and structured CSV trade logging. |
 | **FYERS API** | Live WebSocket (`FyersDataSocket`) & Greeks | Low-latency tick streaming, live option LTP, and real-time option Delta for spot-to-option risk scaling. |
 | **Dhan API** | Broker execution & position management | Native **Super Orders**, sequential `E0-XXXX` correlation IDs, fund queries, and position reconciliation. |
+
+---
+
+## 4. V1.1 Refinements
+
+The core 27-file architecture remains unchanged from V1.0; V1.1 focuses strictly on **zero-lookahead integrity** and **100% live-to-backtest parity**. Key updates include refined intraday candle reference calculations, automated filtering of non-regular exchange session artifacts, point-in-time historical data isolation, and full alignment of live validation and risk gates within the backtesting engine.
 
 ---
 
@@ -80,16 +84,6 @@ The charts below illustrate structural support/resistance bands generated automa
 
 **Sample 3 — Gap Boundary & Intraday Reaction**
 ![E0 Algorithmic Structural Zones — Sample 3](../assets/zone_engine_sample3.png)
-
----
-
-## 4. Three-Environment Architecture (Live-to-Backtest Parity)
-
-The same core analytical logic powers all three environments to eliminate drift between historical research and live execution:
-
-* **`Prod/` (Live Production):** Streams live FYERS ticks and Delta, converts `0.15%` SL / `0.37%` TP spot thresholds into delta-scaled, `0.05` tick-rounded option levels, and routes 25%-sized Dhan Super Orders with partial-fill guards.
-* **`Testing/` (Live Paper Trading):** Connects to FYERS `litemode` WebSocket ticks with virtual capital sizing, default `20`-point SL / `50`-point TP brackets, and intratrade MFE/MAE (`Max_LTP` / `Min_LTP`) telemetry logging.
-* **`Backtest/` (Historical Simulator):** Pure-Numba chronological engine enforcing strict `< Start_Date` macro initialization (zero look-ahead bias), conservative **SL-before-Target** intrabar resolution, and `0.6`-delta option P&L modeling.
 
 ---
 
