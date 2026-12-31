@@ -1,6 +1,6 @@
-# E0 Price Engine — Module Pipeline & Dependency Map
+# E0 Price Engine — Module Pipeline & Dependency Map (V1.1)
 
-This document maps all **27 production Python files** and their **55 internal import connections** across **E0 Price Engine (V1.0)**—using a direct arrow list, a hierarchical ownership mind map, color-coded dependency flowcharts, and a complete file inventory.
+This document maps all **27 production Python files** and their **55 internal import connections** across **E0 Price Engine (V1.1)**—using a direct arrow list, a hierarchical ownership mind map, color-coded dependency flowcharts, and a complete file inventory.
 
 ---
 
