@@ -1,6 +1,6 @@
-# E0 Price Engine — Risk & Execution Engineering
+# E0 Price Engine — Risk & Execution Engineering (V1.1)
 
-This document details the operational safeguards, expiry-aware contract selection, capital sizing rules, spot-to-option risk translation, order lifecycle controls, and real-time telemetry mechanisms implemented in **E0 Price Engine (V1.0)**.
+This document details the operational safeguards, expiry-aware contract selection, capital sizing rules, spot-to-option risk translation, order lifecycle controls, and real-time telemetry mechanisms implemented in **E0 Price Engine (V1.1)**.
 
 ---
 
@@ -78,7 +78,7 @@ $$\Delta P_{\text{SL}} = |\Delta| \times (0.0015 \times S_0), \qquad \Delta P_{\
 
 ---
 
-## 7. Cross-Environment Risk Parity & V1.0 Scope Notes
+## 7. Cross-Environment Risk Parity & V1.1 Scope Notes
 
 | Risk Control | `Prod/` (Live Execution) | `Testing/` (Live Paper Trading) | `Backtest/` (Pure-Numba Simulator) |
 | :--- | :--- | :--- | :--- |
@@ -87,11 +87,16 @@ $$\Delta P_{\text{SL}} = |\Delta| \times (0.0015 \times S_0), \qquad \Delta P_{\
 | **Capital Sizing** | `25%` capital allocation cap | Virtual capital allocation sizing | Standardized unit/capital sizing |
 | **SL / TP Rule** | Live Delta-scaled `0.15%` SL / `0.37%` TP spot moves | Fixed default `20`-pt SL / `50`-pt TP | `0.15%` SL / `0.37%` TP spot thresholds |
 | **Option P&L Model** | Actual broker execution fills (`0.05` tick grid) | Live option LTP ticks | Fixed `0.6` Delta spot-to-option translation |
-| **Intrabar / Bias Guard** | Partial-fill guards & `pid.py` lock | Real-time feed latency & excursion logging | Strict `< Start_Date` init & **SL-before-Target** rule |
+| **Pre-Trade Risk Gates** | Full live structural & regime filters + null-quote safety guards | Identical live structural & regime filters + null-quote guards | **100% parity (V1.1):** Identical live structural & regime gates |
+| **Intrabar / Bias Guard** | Partial-fill guards & case-insensitive `pid.py` lock | Real-time feed latency & excursion logging | Point-in-time slicing, no retroactive fills, session-artifact filtering & **SL-before-Target** rule |
 
-### V1.0 Greeks & Friction Scope (Targeted in V2.0)
-* **First-Order Greeks Bracket Approximation:** While E0 V1.0 structurally mitigates expiry-day Theta decay and Gamma spikes via trading-day expiry rollovers and ITM strike shifts (`Option_Contract.py`), the intraday bracket calculation itself scales spot thresholds linearly by $\Delta$ and does not yet adjust dynamically for **Gamma** convexity or sudden **Vega** (IV crush/expansion) shifts—queued for V2.0.
-* **Friction & Slippage Modeling:** V1.0 historical simulations evaluate structural edge using conservative SL-before-Target execution without explicit bid-ask spread or statutory cost schedules (STT, exchange transaction charges, GST)—scheduled for integration in V2.0.
+### V1.1 Risk & Parity Refinements
+Core execution, contract rollover, and position-sizing rules remain unchanged from V1.0. V1.1 aligns the backtesting harness 1:1 with live structural risk gates, eliminates pre-confirmation fills and non-regular exchange session artifacts, skips execution on abnormal/special sessions while preserving historical candle continuity, and hardens live option quote/Delta reads against null feed responses.
+
+### V1.1 Greeks & Friction Scope (Targeted in Future Releases)
+* **First-Order Greeks Bracket Approximation:** While E0 V1.1 structurally mitigates expiry-day Theta decay and Gamma spikes via trading-day expiry rollovers and ITM strike shifts (`Option_Contract.py`), the intraday bracket calculation scales spot thresholds linearly by $\Delta$ and does not yet adjust dynamically for **Gamma** convexity or sudden **Vega** (IV crush/expansion) shifts.
+* **Friction & Slippage Modeling:** V1.1 historical simulations evaluate structural edge using conservative SL-before-Target execution without explicit bid-ask spread, intraday Theta decay, or statutory cost schedules (STT, exchange transaction charges, GST)—scheduled for the next execution-realism milestone.
+
 
 ---
 
